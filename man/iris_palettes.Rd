@@ -7,17 +7,20 @@
 \alias{iris_mulberry}
 \title{Iris palettes}
 \usage{
-iris_violet(n = NULL, rev = FALSE)
+iris_violet(n = NULL, rev = FALSE, subset = NULL)
 
-iris_periwinkle(n = NULL, rev = FALSE)
+iris_periwinkle(n = NULL, rev = FALSE, subset = NULL)
 
-iris_mulberry(n = NULL, rev = FALSE)
+iris_mulberry(n = NULL, rev = FALSE, subset = NULL)
 }
 \arguments{
 \item{n}{\code{numeric}. How many colours? Any \code{n} is resampled evenly from the
 paper to the ink; the default gives all 25 stops.}
 
 \item{rev}{\code{logical} Reverse the colour order?}
+
+\item{subset}{\code{numeric}. Optional positions of colours in the full palette
+to ramp through, in the order given. See \code{\link[=idpalette]{idpalette()}}.}
 }
 \value{
 \code{idpalette} class object of hex colours length \code{n}.
@@ -28,8 +31,9 @@ be otherwise treated as such.
 \description{
 The Iris series: three sequential ramps that share a light "paper" and a
 near-black "ink" and differ in hue through the middle. Aliases for
-\code{idpalette(p = "iris_violet", n, rev)}, \code{idpalette(p = "iris_periwinkle", n, rev)} and \code{idpalette(p = "iris_mulberry", n, rev)}. See \code{?idpal} for
-details.
+\code{idpalette(p = "iris_violet", n, rev, subset)},
+\code{idpalette(p = "iris_periwinkle", n, rev, subset)} and
+\code{idpalette(p = "iris_mulberry", n, rev, subset)}. See \code{?idpal} for details.
 }
 \examples{
 iris_violet(5)

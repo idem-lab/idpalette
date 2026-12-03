@@ -2,13 +2,15 @@
 #' @description
 #' The Iris series: three sequential ramps that share a light "paper" and a
 #' near-black "ink" and differ in hue through the middle. Aliases for
-#' `idpalette(p = "iris_violet", n, rev)`, `idpalette(p = "iris_periwinkle",
-#' n, rev)` and `idpalette(p = "iris_mulberry", n, rev)`. See `?idpal` for
-#' details.
+#' `idpalette(p = "iris_violet", n, rev, subset)`,
+#' `idpalette(p = "iris_periwinkle", n, rev, subset)` and
+#' `idpalette(p = "iris_mulberry", n, rev, subset)`. See `?idpal` for details.
 #'
 #' @param n `numeric`. How many colours? Any `n` is resampled evenly from the
 #'   paper to the ink; the default gives all 25 stops.
 #' @param rev `logical` Reverse the colour order?
+#' @param subset `numeric`. Optional positions of colours in the full palette
+#'   to ramp through, in the order given. See [idpalette()].
 #'
 #' @return `idpalette` class object of hex colours length `n`.
 #' The `idpalette` class has a print method that will print the hex codes and
@@ -40,12 +42,14 @@ NULL
 #' @export
 iris_violet <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
   idpalette(
     p = "iris_violet",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }
 
@@ -53,12 +57,14 @@ iris_violet <- function(
 #' @export
 iris_periwinkle <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
   idpalette(
     p = "iris_periwinkle",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }
 
@@ -66,11 +72,13 @@ iris_periwinkle <- function(
 #' @export
 iris_mulberry <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
   idpalette(
     p = "iris_mulberry",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }

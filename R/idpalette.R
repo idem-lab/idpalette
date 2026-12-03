@@ -6,11 +6,18 @@
 #' @param p `character`. Which palette? See `?idpal` for details.
 #' @param n `numeric`. How many colours?
 #' @param rev `logical` Reverse the colour order?
+#' @param subset `numeric`. Optional positions of colours in the full palette
+#'   to ramp through, in the order given, e.g. `subset = c(3, 5)` ramps from
+#'   the third colour to the fifth. Defaults to `NULL`, the whole palette.
 #'
 #' @return `idpalette` class object of hex colours length `n`.
 #' The `idpalette` class has a print method that will print the hex codes and
 #' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
+#'
+#' With `subset`, the `n` colours are always resampled evenly from the first
+#' chosen colour to the last, and `n` defaults to the number of colours
+#' chosen.
 #'
 #' For most palettes, `n` up to the palette's length takes its first `n`
 #' colours, and more are interpolated. The sequential Iris palettes are always
@@ -26,6 +33,13 @@
 #'   rev = TRUE
 #' )
 #'
+#' # 20 colours from the purple to the grey of the IDDU palette
+#' idpalette(
+#'   "iddu",
+#'   n = 20,
+#'   subset = c(3, 5)
+#' )
+#'
 #' kids_div <- idpalette(
 #'    "thekids_diverging"
 #' )
@@ -39,7 +53,8 @@
 idpalette <- function(
     p,
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
 
   # expand a partial name (e.g. "iris_v") to the full palette name, so the
@@ -47,14 +62,34 @@ idpalette <- function(
   p <- match.arg(p, eval(formals(idpal)$p))
 
   pal <- idpal(p)
+  name <- p
+
+  if (!is.null(subset)) {
+    if (
+      !is.numeric(subset) ||
+      length(subset) == 0 ||
+      anyNA(subset) ||
+      any(subset != round(subset)) ||
+      any(subset < 1 | subset > length(pal))
+    ) {
+      stop(
+        "`subset` must be whole numbers from 1 to ", length(pal),
+        ", the number of colours in \"", p, "\".",
+        call. = FALSE
+      )
+    }
+
+    pal <- pal[subset]
+    name <- paste0(p, "[", paste(subset, collapse = ", "), "]")
+  }
 
   if (is.null(n)) {
     n <- length(pal)
   }
 
-  if (p %in% id_sequential) {
-    # a sequential ramp is resampled from end to end, so a few colours still
-    # span light to dark rather than taking the first few stops
+  if (p %in% id_sequential || !is.null(subset)) {
+    # a sequential ramp, or a chosen subset, is resampled from end to end, so
+    # a few colours still span the whole way rather than taking the first few
     idp <- grDevices::colorRampPalette(pal)(n)
   } else if (n <= length(pal)) {
     idp <- pal[seq_len(n)]
@@ -69,7 +104,7 @@ idpalette <- function(
   structure(
     idp,
     class = c("idpalette", "character"),
-    name = p
+    name = name
   )
 
 }
@@ -84,12 +119,14 @@ id_sequential <- c(
 
 #' @title IDEM palette
 #' @description
-#' An alias for `idpalette(p = "idem", n, rev)`
+#' An alias for `idpalette(p = "idem", n, rev, subset)`
 #'
 #' @param n `numeric`. How many colours?
 #'
 #' @return `character` of length `n`
 #' @param rev `logical` Reverse the colour order?
+#' @param subset `numeric`. Optional positions of colours in the full palette
+#'   to ramp through, in the order given. See [idpalette()].
 #'
 #' @return `idpalette` class object of hex colours length `n`.
 #' The `idpalette` class has a print method that will print the hex codes and
@@ -102,21 +139,25 @@ id_sequential <- c(
 #' idem(7)
 idem <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
   idpalette(
     p = "idem",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }
 
 #' @title IDDU palette
 #' @description
-#' An alias for `idpalette(p = "iddu", n, rev)`
+#' An alias for `idpalette(p = "iddu", n, rev, subset)`
 #'
 #' @param n `numeric`. How many colours?
 #' @param rev `logical` Reverse the colour order?
+#' @param subset `numeric`. Optional positions of colours in the full palette
+#'   to ramp through, in the order given. See [idpalette()].
 #'
 #' @return `idpalette` class object of hex colours length `n`.
 #' The `idpalette` class has a print method that will print the hex codes and
@@ -128,21 +169,25 @@ idem <- function(
 #' iddu(5)
 iddu <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
   ){
   idpalette(
     p = "iddu",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }
 
 #' @title ACEFA palette
 #' @description
-#' An alias for `idpalette(p = "acefa", n, rev)`
+#' An alias for `idpalette(p = "acefa", n, rev, subset)`
 #'
 #' @param n `numeric`. How many colours?
 #' @param rev `logical` Reverse the colour order?
+#' @param subset `numeric`. Optional positions of colours in the full palette
+#'   to ramp through, in the order given. See [idpalette()].
 #'
 #' @return `idpalette` class object of hex colours length `n`.
 #' The `idpalette` class has a print method that will print the hex codes and
@@ -154,21 +199,25 @@ iddu <- function(
 #' acefa(5)
 acefa <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
   idpalette(
     p = "acefa",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }
 
 #' @title The Kids palette
 #' @description
-#' An alias for `idpalette(p = "thekids", n, rev)`
+#' An alias for `idpalette(p = "thekids", n, rev, subset)`
 #'
 #' @param n `numeric`. How many colours?
 #' @param rev `logical` Reverse the colour order?
+#' @param subset `numeric`. Optional positions of colours in the full palette
+#'   to ramp through, in the order given. See [idpalette()].
 #'
 #' @return `idpalette` class object of hex colours length `n`.
 #' The `idpalette` class has a print method that will print the hex codes and
@@ -180,12 +229,14 @@ acefa <- function(
 #' thekids(8)
 thekids <- function(
     n = NULL,
-    rev = FALSE
+    rev = FALSE,
+    subset = NULL
 ){
   idpalette(
     p = "thekids",
     n = n,
-    rev = rev
+    rev = rev,
+    subset = subset
   )
 }
 

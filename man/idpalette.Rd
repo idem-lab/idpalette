@@ -4,7 +4,7 @@
 \alias{idpalette}
 \title{ID Palette}
 \usage{
-idpalette(p, n = NULL, rev = FALSE)
+idpalette(p, n = NULL, rev = FALSE, subset = NULL)
 }
 \arguments{
 \item{p}{\code{character}. Which palette? See \code{?idpal} for details.}
@@ -12,12 +12,20 @@ idpalette(p, n = NULL, rev = FALSE)
 \item{n}{\code{numeric}. How many colours?}
 
 \item{rev}{\code{logical} Reverse the colour order?}
+
+\item{subset}{\code{numeric}. Optional positions of colours in the full palette
+to ramp through, in the order given, e.g. \code{subset = c(3, 5)} ramps from
+the third colour to the fifth. Defaults to \code{NULL}, the whole palette.}
 }
 \value{
 \code{idpalette} class object of hex colours length \code{n}.
 The \code{idpalette} class has a print method that will print the hex codes and
 plot the colours in the object, but it is underneath that a \code{character} string of length \code{n} and can
 be otherwise treated as such.
+
+With \code{subset}, the \code{n} colours are always resampled evenly from the first
+chosen colour to the last, and \code{n} defaults to the number of colours
+chosen.
 
 For most palettes, \code{n} up to the palette's length takes its first \code{n}
 colours, and more are interpolated. The sequential Iris palettes are always
@@ -33,6 +41,13 @@ idpalette(
   "idem",
   n = 20,
   rev = TRUE
+)
+
+# 20 colours from the purple to the grey of the IDDU palette
+idpalette(
+  "iddu",
+  n = 20,
+  subset = c(3, 5)
 )
 
 kids_div <- idpalette(

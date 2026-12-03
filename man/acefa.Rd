@@ -4,12 +4,15 @@
 \alias{acefa}
 \title{ACEFA palette}
 \usage{
-acefa(n = NULL, rev = FALSE)
+acefa(n = NULL, rev = FALSE, subset = NULL)
 }
 \arguments{
 \item{n}{\code{numeric}. How many colours?}
 
 \item{rev}{\code{logical} Reverse the colour order?}
+
+\item{subset}{\code{numeric}. Optional positions of colours in the full palette
+to ramp through, in the order given. See \code{\link[=idpalette]{idpalette()}}.}
 }
 \value{
 \code{idpalette} class object of hex colours length \code{n}.
@@ -18,7 +21,7 @@ plot the colours in the object, but it is underneath that a \code{character} str
 be otherwise treated as such.
 }
 \description{
-An alias for \code{idpalette(p = "acefa", n, rev)}
+An alias for \code{idpalette(p = "acefa", n, rev, subset)}
 }
 \examples{
 acefa(5)

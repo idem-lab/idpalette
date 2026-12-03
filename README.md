@@ -1,56 +1,35 @@
-
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
 # idpalette
 
-Palettes based on the colour schemes for
-[IDEM](https://www.thekids.org.au/our-research/infectious-diseases/infectious-disease-ecology-and-modelling/),
-[IDDU](https://mspgh.unimelb.edu.au/research-groups/centre-for-epidemiology-and-biostatistics-research/infectious-disease-dynamics),
-[ACEFA](https://acefa-hubs.github.io), and [The Kids Research Institute
-Australia](https://www.thekids.org.au/)
+Palettes based on the colour schemes for [IDEM](https://www.thekids.org.au/our-research/infectious-diseases/infectious-disease-ecology-and-modelling/), [IDDU](https://mspgh.unimelb.edu.au/research-groups/centre-for-epidemiology-and-biostatistics-research/infectious-disease-dynamics), [ACEFA](https://acefa-hubs.github.io), and [The Kids Research Institute Australia](https://www.thekids.org.au/)
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/idem-lab/idpalette/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/idem-lab/idpalette/actions/workflows/R-CMD-check.yaml)
-[![Codecov test
-coverage](https://codecov.io/gh/idem-lab/idpalette/graph/badge.svg)](https://app.codecov.io/gh/idem-lab/idpalette)
+[![R-CMD-check](https://github.com/idem-lab/idpalette/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/idem-lab/idpalette/actions/workflows/R-CMD-check.yaml) [![Codecov test coverage](https://codecov.io/gh/idem-lab/idpalette/graph/badge.svg)](https://app.codecov.io/gh/idem-lab/idpalette)
+
 <!-- badges: end -->
 
 ## `idpalette` does two things
 
-- provides functions for colour palettes based on IDEM, IDDU, ACEFA, and
-  The Kids, and
-- provides a `scale` function that allows the use of these or any colour
-  palette with `ggplot2` continuous scales.
+- provides functions for colour palettes based on IDEM, IDDU, ACEFA, and The Kids, and
+- provides a `scale` function that allows the use of these or any colour palette with `ggplot2` continuous scales.
 
 ### Palettes
 
-For a palette of `n` colours, call: `idem(n)`, `iddu(n)`, `acefa(n)`,
-`thekids(n)`, or one of the sequential Iris ramps: `iris_violet(n)`,
-`iris_periwinkle(n)`, or `iris_mulberry(n)`.
+For a palette of `n` colours, call: `idem(n)`, `iddu(n)`, `acefa(n)`, `thekids(n)`, or one of the sequential Iris ramps: `iris_violet(n)`, `iris_periwinkle(n)`, or `iris_mulberry(n)`.
 
-A wider range of slightly differing palettes is available via
-`idpalette`, see `?idpal` for details.
+A wider range of slightly differing palettes is available via `idpalette`, see `?idpal` for details.
 
 ### `ggplot2` scale
 
-Historically, `ggplot2` did not like it when you specified an arbitrary
-vector of colours to a continuous scale, so we made
-`scale_id_continuous`. It allows you to pass any vector of colours,
-either as an `idpalette` palette, another palette, or a character vector
-of whatever god-awful unicorn vomitus suits your whimsy of the moment.
+Historically, `ggplot2` did not like it when you specified an arbitrary vector of colours to a continuous scale, so we made `scale_id_continuous`. It allows you to pass any vector of colours, either as an `idpalette` palette, another palette, or a character vector of whatever god-awful unicorn vomitus suits your whimsy of the moment.
 
-With `ggplot2` \>= 4.0.0 you can now pass a palette straight to the
-`palette` argument, e.g. `scale_colour_continuous(palette = iddu())`.
-But `scale_id_continuous` is still handy: it works with older versions
-of `ggplot2`, and it makes `NA` values transparent by default (rather
-than `ggplot2`’s grey), which is usually what you want for maps (see
-[Transparent `NA`s](#transparent-nas) below).
+With `ggplot2` \>= 4.0.0 you can now pass a palette straight to the `palette` argument, e.g. `scale_colour_continuous(palette = iddu())`. But `scale_id_continuous` is still handy: it works with older versions of `ggplot2`, and it makes `NA` values transparent by default (rather than `ggplot2`’s grey), which is usually what you want for maps (see [Transparent `NA`s](#transparent-nas) below).
 
 ## Installation
 
-You can install the development version of `idpalette` from
-[GitHub](https://github.com/) with:
+You can install the development version of `idpalette` from [GitHub](https://github.com/) with:
 
 ``` r
 # install.packages("devtools")
@@ -59,8 +38,7 @@ devtools::install_github("idem-lab/idpalette")
 
 #### Python friend
 
-Python version of `idpalette` by Rob Moss:
-<https://github.com/robmoss/idpalette>
+Python version of `idpalette` by Rob Moss: <https://github.com/robmoss/idpalette>
 
 ## Palettes
 
@@ -73,7 +51,7 @@ idem()  # alias for idpalette("idem")
 #> [1] "#262261" "#1d4d79" "#178793" "#00a79e" "#58b4ac" "#acd3d0" "#e6e7e8"
 ```
 
-<img src="man/figures/README-unnamed-chunk-2-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-2-1.png" width="100%"/>
 
 ``` r
 idpalette("idem_official")
@@ -81,7 +59,7 @@ idpalette("idem_official")
 #> [1] "#262261" "#1d4d79" "#178793" "#00a79e"
 ```
 
-<img src="man/figures/README-unnamed-chunk-3-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-3-1.png" width="100%"/>
 
 ### IDDU
 
@@ -91,7 +69,7 @@ iddu()  # alias for idpalette("iddu")
 #> [1] "#262261" "#27aae1" "#662d91" "#ee3a89" "#d0d2d3"
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-4-1.png" width="100%"/>
 
 ``` r
 idpalette("iddu_official")
@@ -99,7 +77,7 @@ idpalette("iddu_official")
 #> [1] "#262261" "#27aae1" "#662d91" "#ee3a89"
 ```
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-5-1.png" width="100%"/>
 
 ### ACEFA
 
@@ -109,7 +87,7 @@ acefa() # alias for idpalette("acefa")
 #> [1] "#262261" "#247aa7" "#84b5cc" "#ddebf0" "#eb008b"
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-1.png" width="100%"/>
 
 ``` r
 idpalette("acefa_official")
@@ -117,7 +95,7 @@ idpalette("acefa_official")
 #> [1] "#262261" "#247aa7" "#84b5cc" "#ddebf0"
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-7-1.png" width="100%"/>
 
 ### The Kids
 
@@ -127,7 +105,7 @@ thekids() # alias for idpalette("thekids")
 #> [1] "#F1B434" "#F56B00" "#00A39C" "#00807A" "#4A99DE" "#1F3B73" "#565F5F"
 ```
 
-<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" width="100%"/>
 
 ``` r
 idpalette("thekids_official")
@@ -136,7 +114,7 @@ idpalette("thekids_official")
 #> [8] "#565F5F" "#111921"
 ```
 
-<img src="man/figures/README-unnamed-chunk-9-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-9-1.png" width="100%"/>
 
 ``` r
 idpalette("thekids_diverging")
@@ -144,15 +122,11 @@ idpalette("thekids_diverging")
 #> [1] "#FFFFFF" "#F1B434" "#F56B00" "#00A39C" "#4A99DE" "#565F5F"
 ```
 
-<img src="man/figures/README-unnamed-chunk-10-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-10-1.png" width="100%"/>
 
 ### Iris
 
-Three sequential ramps for maps of one quantity each, from a shared
-light “paper” to a shared near-black “ink”. They follow the same route
-of lightness and differ in hue through the middle, so they read as one
-series. Draw zero in the paper (the first stop), not a separate grey.
-See `?idpal` for details.
+Three sequential ramps for maps of one quantity each, from a shared light “paper” to a shared near-black “ink”. They follow the same route of lightness and differ in hue through the middle, so they read as one series. Draw zero in the paper (the first stop), not a separate grey. See `?idpal` for details.
 
 ``` r
 iris_violet()  # alias for idpalette("iris_violet")
@@ -163,7 +137,7 @@ iris_violet()  # alias for idpalette("iris_violet")
 #> [22] "#291C56" "#211848" "#19133A" "#120E2D"
 ```
 
-<img src="man/figures/README-unnamed-chunk-11-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-11-1.png" width="100%"/>
 
 ``` r
 iris_periwinkle()  # alias for idpalette("iris_periwinkle")
@@ -174,7 +148,7 @@ iris_periwinkle()  # alias for idpalette("iris_periwinkle")
 #> [22] "#1A2259" "#191A4A" "#16143B" "#120E2D"
 ```
 
-<img src="man/figures/README-unnamed-chunk-12-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-12-1.png" width="100%"/>
 
 ``` r
 iris_mulberry()  # alias for idpalette("iris_mulberry")
@@ -185,7 +159,7 @@ iris_mulberry()  # alias for idpalette("iris_mulberry")
 #> [22] "#341850" "#281545" "#1C1239" "#120E2D"
 ```
 
-<img src="man/figures/README-unnamed-chunk-13-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-13-1.png" width="100%"/>
 
 Any number of colours spans the whole ramp:
 
@@ -195,7 +169,7 @@ iris_violet(5)
 #> [1] "#F5E2C4" "#D88DC9" "#8B59AE" "#462D7C" "#120E2D"
 ```
 
-<img src="man/figures/README-unnamed-chunk-14-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-14-1.png" width="100%"/>
 
 ## Your colours your way
 
@@ -209,7 +183,7 @@ idpalette("iddu", 20)
 #> [15] "#E63989" "#E95294" "#E271A4" "#DC91B3" "#D6B1C3" "#D0D2D3"
 ```
 
-<img src="man/figures/README-unnamed-chunk-15-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-15-1.png" width="100%"/>
 
 ``` r
 idpalette("acefa", 2)
@@ -217,7 +191,7 @@ idpalette("acefa", 2)
 #> [1] "#262261" "#247aa7"
 ```
 
-<img src="man/figures/README-unnamed-chunk-16-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-16-1.png" width="100%"/>
 
 ``` r
 idem(10, rev = TRUE)
@@ -226,17 +200,25 @@ idem(10, rev = TRUE)
 #>  [8] "#1B6081" "#203E71" "#262261"
 ```
 
-<img src="man/figures/README-unnamed-chunk-17-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-17-1.png" width="100%"/>
+
+Or ramp through just the colours you pick, e.g. from the IDDU purple to the grey:
+
+``` r
+iddu(20, subset = c(3, 5))
+#> <idpalette: iddu[3, 5]>
+#>  [1] "#662D91" "#6B3594" "#713E97" "#76479B" "#7C4F9E" "#8158A2" "#8761A5"
+#>  [8] "#8D69A9" "#9272AC" "#987BB0" "#9D83B3" "#A38CB7" "#A895BA" "#AE9DBE"
+#> [15] "#B4A6C1" "#B9AFC5" "#BFB7C8" "#C4C0CC" "#CAC9CF" "#D0D2D3"
+```
+
+<img src="man/figures/README-unnamed-chunk-18-1.png" width="100%"/>
 
 ## Deal with `ggplot2`’s objections.
 
-Before version 4.0.0, `ggplot2` wouldn’t play nicely being fed a vector
-of colours to be used in continuous scales. Since 4.0.0 it will take one
-via the `palette` argument, but older versions still object.
+Before version 4.0.0, `ggplot2` wouldn’t play nicely being fed a vector of colours to be used in continuous scales. Since 4.0.0 it will take one via the `palette` argument, but older versions still object.
 
-`scale_id_continuous` allows `idpalette` or any arbitrary vector of
-colours to be converted into a continuous palette, whatever your version
-of `ggplot2`, and makes `NA`s transparent by default:
+`scale_id_continuous` allows `idpalette` or any arbitrary vector of colours to be converted into a continuous palette, whatever your version of `ggplot2`, and makes `NA`s transparent by default:
 
 ``` r
 library(ggplot2)
@@ -261,7 +243,7 @@ ggplot(mtcars) +
  )
 ```
 
-<img src="man/figures/README-unnamed-chunk-18-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-19-1.png" width="100%"/>
 
 With your own wonderful colour scheme:
 
@@ -283,7 +265,7 @@ ggplot(mtcars) +
  )
 ```
 
-<img src="man/figures/README-unnamed-chunk-19-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-20-1.png" width="100%"/>
 
 ## Have a go ya mug
 
@@ -302,7 +284,7 @@ ggplot(
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-20-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-21-1.png" width="100%"/>
 
 ``` r
 ggplot(mpg) +
@@ -316,7 +298,7 @@ ggplot(mpg) +
   theme_bw()
 ```
 
-<img src="man/figures/README-unnamed-chunk-21-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-22-1.png" width="100%"/>
 
 With `terra`:
 
@@ -351,17 +333,13 @@ plot(
 )
 ```
 
-<img src="man/figures/README-unnamed-chunk-22-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-23-1.png" width="100%"/>
 
-## Transparent `NA`s
+## Transparent `NA`s {#transparent-nas}
 
-`ggplot2` paints `NA`s grey by default, which on a map turns the sea, or
-anywhere else you have no data, into a big grey slab.
-`scale_id_continuous` makes them transparent, so the background (or
-whatever layer is underneath) shows through instead.
+`ggplot2` paints `NA`s grey by default, which on a map turns the sea, or anywhere else you have no data, into a big grey slab. `scale_id_continuous` makes them transparent, so the background (or whatever layer is underneath) shows through instead.
 
-Make the surface from the `terra` example above into an island, with
-`NA`s everywhere off the coast:
+Make the surface from the `terra` example above into an island, with `NA`s everywhere off the coast:
 
 ``` r
 r_df <- as.data.frame(r, xy = TRUE)
@@ -389,7 +367,7 @@ island +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-24-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-25-1.png" width="100%"/>
 
 With `scale_id_continuous`:
 
@@ -400,4 +378,4 @@ island +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-25-1.png" alt="" width="100%" />
+<img src="man/figures/README-unnamed-chunk-26-1.png" width="100%"/>

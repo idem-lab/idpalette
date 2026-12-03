@@ -4,12 +4,15 @@
 \alias{idem}
 \title{IDEM palette}
 \usage{
-idem(n = NULL, rev = FALSE)
+idem(n = NULL, rev = FALSE, subset = NULL)
 }
 \arguments{
 \item{n}{\code{numeric}. How many colours?}
 
 \item{rev}{\code{logical} Reverse the colour order?}
+
+\item{subset}{\code{numeric}. Optional positions of colours in the full palette
+to ramp through, in the order given. See \code{\link[=idpalette]{idpalette()}}.}
 }
 \value{
 \code{character} of length \code{n}
@@ -20,7 +23,7 @@ plot the colours in the object, but it is underneath that a \code{character} str
 be otherwise treated as such.
 }
 \description{
-An alias for \code{idpalette(p = "idem", n, rev)}
+An alias for \code{idpalette(p = "idem", n, rev, subset)}
 }
 \examples{
 idem(7)
