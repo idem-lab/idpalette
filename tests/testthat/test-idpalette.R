@@ -199,3 +199,26 @@ test_that(
     )
   }
 )
+
+test_that(
+  "n = 0 gives an empty palette",
+  {
+    expect_length(
+      idem(0),
+      0
+    )
+
+    expect_length(
+      iris_violet(0),
+      0
+    )
+
+    pdf(NULL)
+    on.exit(dev.off())
+
+    expect_output(
+      print(idem(0)),
+      "character\\(0\\)"
+    )
+  }
+)

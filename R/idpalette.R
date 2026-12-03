@@ -57,7 +57,7 @@ idpalette <- function(
     # span light to dark rather than taking the first few stops
     idp <- grDevices::colorRampPalette(pal)(n)
   } else if (n <= length(pal)) {
-    idp <- pal[1:n]
+    idp <- pal[seq_len(n)]
   } else {
     idp <- grDevices::colorRampPalette(pal)(n)
   }
@@ -198,6 +198,10 @@ print.idpalette <- function(x, ...) {
   print(as.character(x), ...)
 
   n <- length(x)
+  if (n == 0) {
+    return(invisible(x))
+  }
+
   old <- par(mar = c(0.5, 0.5, 0.5, 0.5))
   on.exit(par(old))
 
