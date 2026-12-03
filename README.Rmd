@@ -173,11 +173,11 @@ ggplot(mtcars) +
    ),
    size = 5
  ) +
- # usual approach to alter colours:
- # scale_fill_continuous(
+ # with ggplot2 >= 4.0.0 you can also use:
+ # scale_colour_continuous(
  #   palette = iddu()
- # ) # but not allowed: Cannot convert `x` to a continuous palette.
- # instead we use `scale_id_continuous`:
+ # )
+ # but `scale_id_continuous` works with any version:
  scale_id_continuous(
    cols = iddu(),
    aesthetics = "colour"

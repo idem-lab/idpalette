@@ -64,7 +64,7 @@ idpalette <- function(
 
   structure(
     idp,
-    class = "idpalette",
+    class = c("idpalette", "character"),
     name = p
   )
 

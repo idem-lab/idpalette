@@ -120,3 +120,39 @@ test_that(
     )
   }
 )
+
+test_that(
+  "palettes work as ggplot2 palettes",
+  {
+    skip_if(
+      utils::packageVersion("ggplot2") < "4.0.0",
+      "ggplot2 palette argument needs ggplot2 >= 4.0.0"
+    )
+
+    p_continuous <- ggplot2::ggplot(
+      mtcars,
+      ggplot2::aes(disp, hp, colour = qsec)
+    ) +
+      ggplot2::geom_point() +
+      ggplot2::scale_colour_continuous(
+        palette = iddu()
+      )
+
+    expect_no_error(
+      ggplot2::ggplot_build(p_continuous)
+    )
+
+    p_discrete <- ggplot2::ggplot(
+      mtcars,
+      ggplot2::aes(disp, hp, colour = factor(cyl))
+    ) +
+      ggplot2::geom_point() +
+      ggplot2::scale_colour_discrete(
+        palette = idem()
+      )
+
+    expect_no_error(
+      ggplot2::ggplot_build(p_discrete)
+    )
+  }
+)
