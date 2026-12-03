@@ -2,20 +2,20 @@
 
 The Iris series: three sequential ramps that share a light "paper" and a
 near-black "ink" and differ in hue through the middle. Aliases for
-`idpalette(p = "iris_violet", n, rev)`,
-`idpalette(p = "iris_periwinkle", n, rev)` and
-`idpalette(p = "iris_mulberry", n, rev)`. See
+`idpalette(p = "iris_violet", n, rev, subset)`,
+`idpalette(p = "iris_periwinkle", n, rev, subset)` and
+`idpalette(p = "iris_mulberry", n, rev, subset)`. See
 [`?idpal`](https://idem-lab.github.io/idpalette/reference/idpal.md) for
 details.
 
 ## Usage
 
 ``` r
-iris_violet(n = NULL, rev = FALSE)
+iris_violet(n = NULL, rev = FALSE, subset = NULL)
 
-iris_periwinkle(n = NULL, rev = FALSE)
+iris_periwinkle(n = NULL, rev = FALSE, subset = NULL)
 
-iris_mulberry(n = NULL, rev = FALSE)
+iris_mulberry(n = NULL, rev = FALSE, subset = NULL)
 ```
 
 ## Arguments
@@ -28,6 +28,12 @@ iris_mulberry(n = NULL, rev = FALSE)
 - rev:
 
   `logical` Reverse the colour order?
+
+- subset:
+
+  `numeric`. Optional positions of colours in the full palette to ramp
+  through, in the order given. See
+  [`idpalette()`](https://idem-lab.github.io/idpalette/reference/idpalette.md).
 
 ## Value
 

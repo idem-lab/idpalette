@@ -1,11 +1,11 @@
 # IDDU palette
 
-An alias for `idpalette(p = "iddu", n, rev)`
+An alias for `idpalette(p = "iddu", n, rev, subset)`
 
 ## Usage
 
 ``` r
-iddu(n = NULL, rev = FALSE)
+iddu(n = NULL, rev = FALSE, subset = NULL)
 ```
 
 ## Arguments
@@ -17,6 +17,12 @@ iddu(n = NULL, rev = FALSE)
 - rev:
 
   `logical` Reverse the colour order?
+
+- subset:
+
+  `numeric`. Optional positions of colours in the full palette to ramp
+  through, in the order given. See
+  [`idpalette()`](https://idem-lab.github.io/idpalette/reference/idpalette.md).
 
 ## Value
 

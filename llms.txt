@@ -238,6 +238,20 @@ idem(10, rev = TRUE)
 
 ![](reference/figures/README-unnamed-chunk-17-1.png)
 
+Or ramp through just the colours you pick, e.g. from the IDDU purple to
+the grey:
+
+``` r
+
+iddu(20, subset = c(3, 5))
+#> <idpalette: iddu[3, 5]>
+#>  [1] "#662D91" "#6B3594" "#713E97" "#76479B" "#7C4F9E" "#8158A2" "#8761A5"
+#>  [8] "#8D69A9" "#9272AC" "#987BB0" "#9D83B3" "#A38CB7" "#A895BA" "#AE9DBE"
+#> [15] "#B4A6C1" "#B9AFC5" "#BFB7C8" "#C4C0CC" "#CAC9CF" "#D0D2D3"
+```
+
+![](reference/figures/README-unnamed-chunk-18-1.png)
+
 ## Deal with `ggplot2`’s objections.
 
 Before version 4.0.0, `ggplot2` wouldn’t play nicely being fed a vector
@@ -272,7 +286,7 @@ ggplot(mtcars) +
  )
 ```
 
-![](reference/figures/README-unnamed-chunk-18-1.png)
+![](reference/figures/README-unnamed-chunk-19-1.png)
 
 With your own wonderful colour scheme:
 
@@ -295,7 +309,7 @@ ggplot(mtcars) +
  )
 ```
 
-![](reference/figures/README-unnamed-chunk-19-1.png)
+![](reference/figures/README-unnamed-chunk-20-1.png)
 
 ## Have a go ya mug
 
@@ -315,7 +329,7 @@ ggplot(
   )
 ```
 
-![](reference/figures/README-unnamed-chunk-20-1.png)
+![](reference/figures/README-unnamed-chunk-21-1.png)
 
 ``` r
 
@@ -330,7 +344,7 @@ ggplot(mpg) +
   theme_bw()
 ```
 
-![](reference/figures/README-unnamed-chunk-21-1.png)
+![](reference/figures/README-unnamed-chunk-22-1.png)
 
 With `terra`:
 
@@ -366,7 +380,7 @@ plot(
 )
 ```
 
-![](reference/figures/README-unnamed-chunk-22-1.png)
+![](reference/figures/README-unnamed-chunk-23-1.png)
 
 ## Transparent `NA`s
 
@@ -406,7 +420,7 @@ island +
   )
 ```
 
-![](reference/figures/README-unnamed-chunk-24-1.png)
+![](reference/figures/README-unnamed-chunk-25-1.png)
 
 With `scale_id_continuous`:
 
@@ -418,7 +432,7 @@ island +
   )
 ```
 
-![](reference/figures/README-unnamed-chunk-25-1.png)
+![](reference/figures/README-unnamed-chunk-26-1.png)
 
 # Package index
 

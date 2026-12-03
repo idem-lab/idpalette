@@ -1,11 +1,11 @@
 # The Kids palette
 
-An alias for `idpalette(p = "thekids", n, rev)`
+An alias for `idpalette(p = "thekids", n, rev, subset)`
 
 ## Usage
 
 ``` r
-thekids(n = NULL, rev = FALSE)
+thekids(n = NULL, rev = FALSE, subset = NULL)
 ```
 
 ## Arguments
@@ -17,6 +17,12 @@ thekids(n = NULL, rev = FALSE)
 - rev:
 
   `logical` Reverse the colour order?
+
+- subset:
+
+  `numeric`. Optional positions of colours in the full palette to ramp
+  through, in the order given. See
+  [`idpalette()`](https://idem-lab.github.io/idpalette/reference/idpalette.md).
 
 ## Value
 

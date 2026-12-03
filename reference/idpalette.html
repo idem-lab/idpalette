@@ -9,7 +9,7 @@ Institute Australia colours"></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">idpalette</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">2.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">3.0.0.0.0.0.0.0.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,7 +41,7 @@ Institute Australia colours</p>
 
     <div class="section level2">
     <h2 id="ref-usage">Usage<a class="anchor" aria-label="anchor" href="#ref-usage"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">idpalette</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="cn">NULL</span>, rev <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">idpalette</span><span class="op">(</span><span class="va">p</span>, n <span class="op">=</span> <span class="cn">NULL</span>, rev <span class="op">=</span> <span class="cn">FALSE</span>, subset <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -59,6 +59,12 @@ Institute Australia colours</p>
 <dt id="arg-rev">rev<a class="anchor" aria-label="anchor" href="#arg-rev"></a></dt>
 <dd><p><code>logical</code> Reverse the colour order?</p></dd>
 
+
+<dt id="arg-subset">subset<a class="anchor" aria-label="anchor" href="#arg-subset"></a></dt>
+<dd><p><code>numeric</code>. Optional positions of colours in the full palette
+to ramp through, in the order given, e.g. <code>subset = c(3, 5)</code> ramps from
+the third colour to the fifth. Defaults to <code>NULL</code>, the whole palette.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -66,6 +72,9 @@ Institute Australia colours</p>
 The <code>idpalette</code> class has a print method that will print the hex codes and
 plot the colours in the object, but it is underneath that a <code>character</code> string of length <code>n</code> and can
 be otherwise treated as such.</p>
+<p>With <code>subset</code>, the <code>n</code> colours are always resampled evenly from the first
+chosen colour to the last, and <code>n</code> defaults to the number of colours
+chosen.</p>
 <p>For most palettes, <code>n</code> up to the palette's length takes its first <code>n</code>
 colours, and more are interpolated. The sequential Iris palettes are always
 resampled evenly from first to last stop, so any <code>n</code> spans the whole ramp.</p>
@@ -85,6 +94,18 @@ resampled evenly from first to last stop, so any <code>n</code> spans the whole 
 <span class="r-out co"><span class="r-pr">#&gt;</span> [15] "#196E88" "#1B5C7F" "#1D4A77" "#203D70" "#232F68" "#262261"</span>
 <span class="r-plt img"><img src="idpalette-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="co"># 20 colours from the purple to the grey of the IDDU palette</span></span></span>
+<span class="r-in"><span><span class="fu">idpalette</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="st">"iddu"</span>,</span></span>
+<span class="r-in"><span>  n <span class="op">=</span> <span class="fl">20</span>,</span></span>
+<span class="r-in"><span>  subset <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">3</span>, <span class="fl">5</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;idpalette: iddu[3, 5]&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [1] "#662D91" "#6B3594" "#713E97" "#76479B" "#7C4F9E" "#8158A2" "#8761A5"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>  [8] "#8D69A9" "#9272AC" "#987BB0" "#9D83B3" "#A38CB7" "#A895BA" "#AE9DBE"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [15] "#B4A6C1" "#B9AFC5" "#BFB7C8" "#C4C0CC" "#CAC9CF" "#D0D2D3"</span>
+<span class="r-plt img"><img src="idpalette-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">kids_div</span> <span class="op">&lt;-</span> <span class="fu">idpalette</span><span class="op">(</span></span></span>
 <span class="r-in"><span>   <span class="st">"thekids_diverging"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
@@ -92,7 +113,7 @@ resampled evenly from first to last stop, so any <code>n</code> spans the whole 
 <span class="r-in"><span><span class="va">kids_div</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;idpalette: thekids_diverging&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "#FFFFFF" "#F1B434" "#F56B00" "#00A39C" "#4A99DE" "#565F5F"</span>
-<span class="r-plt img"><img src="idpalette-2.png" alt="" width="700" height="433"></span>
+<span class="r-plt img"><img src="idpalette-3.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/str.html" class="external-link">str</a></span><span class="op">(</span><span class="va">kids_div</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  'idpalette' chr [1:6] "#FFFFFF" "#F1B434" "#F56B00" "#00A39C" "#4A99DE" ...</span>

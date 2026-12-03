@@ -1,11 +1,11 @@
 # ACEFA palette
 
-An alias for `idpalette(p = "acefa", n, rev)`
+An alias for `idpalette(p = "acefa", n, rev, subset)`
 
 ## Usage
 
 ``` r
-acefa(n = NULL, rev = FALSE)
+acefa(n = NULL, rev = FALSE, subset = NULL)
 ```
 
 ## Arguments
@@ -17,6 +17,12 @@ acefa(n = NULL, rev = FALSE)
 - rev:
 
   `logical` Reverse the colour order?
+
+- subset:
+
+  `numeric`. Optional positions of colours in the full palette to ramp
+  through, in the order given. See
+  [`idpalette()`](https://idem-lab.github.io/idpalette/reference/idpalette.md).
 
 ## Value
 

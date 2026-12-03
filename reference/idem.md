@@ -1,11 +1,11 @@
 # IDEM palette
 
-An alias for `idpalette(p = "idem", n, rev)`
+An alias for `idpalette(p = "idem", n, rev, subset)`
 
 ## Usage
 
 ``` r
-idem(n = NULL, rev = FALSE)
+idem(n = NULL, rev = FALSE, subset = NULL)
 ```
 
 ## Arguments
@@ -17,6 +17,12 @@ idem(n = NULL, rev = FALSE)
 - rev:
 
   `logical` Reverse the colour order?
+
+- subset:
+
+  `numeric`. Optional positions of colours in the full palette to ramp
+  through, in the order given. See
+  [`idpalette()`](https://idem-lab.github.io/idpalette/reference/idpalette.md).
 
 ## Value
 
