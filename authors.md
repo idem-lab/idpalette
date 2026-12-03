@@ -11,12 +11,12 @@ Source:
 [`DESCRIPTION`](https://github.com/idem-lab/idpalette/blob/main/DESCRIPTION)
 
 Ryan G (2026). *idpalette: Palettes for IDEM, IDDU, ACEFA, and The
-Kids*. R package version 2.0.0, <https://idem-lab.github.io/idpalette/>.
+Kids*. R package version 2.1.0, <https://idem-lab.github.io/idpalette/>.
 
     @Manual{,
       title = {idpalette: Palettes for IDEM, IDDU, ACEFA, and The Kids},
       author = {Gerry Ryan},
       year = {2026},
-      note = {R package version 2.0.0},
+      note = {R package version 2.1.0},
       url = {https://idem-lab.github.io/idpalette/},
     }

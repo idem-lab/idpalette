@@ -12,6 +12,10 @@
   Colour palettes for IDEM, IDDU, ACEFA, and The Kids
 - [`idpalette()`](https://idem-lab.github.io/idpalette/reference/idpalette.md)
   : ID Palette
+- [`iris_violet()`](https://idem-lab.github.io/idpalette/reference/iris_palettes.md)
+  [`iris_periwinkle()`](https://idem-lab.github.io/idpalette/reference/iris_palettes.md)
+  [`iris_mulberry()`](https://idem-lab.github.io/idpalette/reference/iris_palettes.md)
+  : Iris palettes
 - [`scale_id_continuous()`](https://idem-lab.github.io/idpalette/reference/scale_id_continuous.md)
   : scale ID continuous
 - [`thekids()`](https://idem-lab.github.io/idpalette/reference/thekids.md)

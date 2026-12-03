@@ -1,8 +1,8 @@
 pandoc: 3.8.3
-pkgdown: 2.2.0
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles: {}
-last_built: 2026-06-03T01:54Z
+last_built: 2026-12-03T03:20Z
 urls:
   reference: https://idem-lab.github.io/idpalette/reference
   article: https://idem-lab.github.io/idpalette/articles
