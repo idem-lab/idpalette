@@ -21,8 +21,8 @@ paper to the ink; the default gives all 25 stops.}
 }
 \value{
 \code{idpalette} class object of hex colours length \code{n}.
-The \code{idpalette} class has a print method that will plot the colours in the
-object, but it is underneath that a \code{character} string of length \code{n} and can
+The \code{idpalette} class has a print method that will print the hex codes and
+plot the colours in the object, but it is underneath that a \code{character} string of length \code{n} and can
 be otherwise treated as such.
 }
 \description{

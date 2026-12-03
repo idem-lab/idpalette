@@ -11,8 +11,8 @@
 #' @param rev `logical` Reverse the colour order?
 #'
 #' @return `idpalette` class object of hex colours length `n`.
-#' The `idpalette` class has a print method that will plot the colours in the
-#' object, but it is underneath that a `character` string of length `n` and can
+#' The `idpalette` class has a print method that will print the hex codes and
+#' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #'
 #' @name iris_palettes

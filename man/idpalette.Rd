@@ -15,8 +15,8 @@ idpalette(p, n = NULL, rev = FALSE)
 }
 \value{
 \code{idpalette} class object of hex colours length \code{n}.
-The \code{idpalette} class has a print method that will plot the colours in the
-object, but it is underneath that a \code{character} string of length \code{n} and can
+The \code{idpalette} class has a print method that will print the hex codes and
+plot the colours in the object, but it is underneath that a \code{character} string of length \code{n} and can
 be otherwise treated as such.
 
 For most palettes, \code{n} up to the palette's length takes its first \code{n}

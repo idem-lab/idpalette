@@ -62,12 +62,16 @@ Python version of `idpalette` by Rob Moss:
 ``` r
 library(idpalette)
 idem()  # alias for idpalette("idem")
+#> <idpalette: idem>
+#> [1] "#262261" "#1d4d79" "#178793" "#00a79e" "#58b4ac" "#acd3d0" "#e6e7e8"
 ```
 
 <img src="man/figures/README-unnamed-chunk-2-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("idem_official")
+#> <idpalette: idem_official>
+#> [1] "#262261" "#1d4d79" "#178793" "#00a79e"
 ```
 
 <img src="man/figures/README-unnamed-chunk-3-1.png" alt="" width="100%" />
@@ -76,12 +80,16 @@ idpalette("idem_official")
 
 ``` r
 iddu()  # alias for idpalette("iddu")
+#> <idpalette: iddu>
+#> [1] "#262261" "#27aae1" "#662d91" "#ee3a89" "#d0d2d3"
 ```
 
 <img src="man/figures/README-unnamed-chunk-4-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("iddu_official")
+#> <idpalette: iddu_official>
+#> [1] "#262261" "#27aae1" "#662d91" "#ee3a89"
 ```
 
 <img src="man/figures/README-unnamed-chunk-5-1.png" alt="" width="100%" />
@@ -90,12 +98,16 @@ idpalette("iddu_official")
 
 ``` r
 acefa() # alias for idpalette("acefa")
+#> <idpalette: acefa>
+#> [1] "#262261" "#247aa7" "#84b5cc" "#ddebf0" "#eb008b"
 ```
 
 <img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("acefa_official")
+#> <idpalette: acefa_official>
+#> [1] "#262261" "#247aa7" "#84b5cc" "#ddebf0"
 ```
 
 <img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
@@ -104,18 +116,25 @@ idpalette("acefa_official")
 
 ``` r
 thekids() # alias for idpalette("thekids")
+#> <idpalette: thekids>
+#> [1] "#F1B434" "#F56B00" "#00A39C" "#00807A" "#4A99DE" "#1F3B73" "#565F5F"
 ```
 
 <img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("thekids_official")
+#> <idpalette: thekids_official>
+#> [1] "#FFFFFF" "#F1B434" "#F56B00" "#00A39C" "#00807A" "#4A99DE" "#1F3B73"
+#> [8] "#565F5F" "#111921"
 ```
 
 <img src="man/figures/README-unnamed-chunk-9-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("thekids_diverging")
+#> <idpalette: thekids_diverging>
+#> [1] "#FFFFFF" "#F1B434" "#F56B00" "#00A39C" "#4A99DE" "#565F5F"
 ```
 
 <img src="man/figures/README-unnamed-chunk-10-1.png" alt="" width="100%" />
@@ -130,18 +149,33 @@ See `?idpal` for details.
 
 ``` r
 iris_violet()  # alias for idpalette("iris_violet")
+#> <idpalette: iris_violet>
+#>  [1] "#F5E2C4" "#FCD0BA" "#FDBFBE" "#F6B0C2" "#EDA4C5" "#E398C6" "#D88DC9"
+#>  [8] "#CD81CA" "#C276C9" "#B56DC7" "#A766C0" "#9860B7" "#8B59AE" "#7E52A7"
+#> [15] "#724A9F" "#674397" "#5B3B90" "#513487" "#462D7C" "#3C2770" "#322263"
+#> [22] "#291C56" "#211848" "#19133A" "#120E2D"
 ```
 
 <img src="man/figures/README-unnamed-chunk-11-1.png" alt="" width="100%" />
 
 ``` r
 iris_periwinkle()  # alias for idpalette("iris_periwinkle")
+#> <idpalette: iris_periwinkle>
+#>  [1] "#F5E2C4" "#FFCDC6" "#F3BFDD" "#E1B5E8" "#D2ACEA" "#C4A2EA" "#B399EC"
+#>  [8] "#A390EC" "#9387EA" "#837FE5" "#7478DB" "#6671CE" "#5A6BC2" "#4C63B7"
+#> [15] "#3E5CAE" "#2F54A3" "#234C9A" "#1C438F" "#1B3A83" "#1B3275" "#1B2968"
+#> [22] "#1A2259" "#191A4A" "#16143B" "#120E2D"
 ```
 
 <img src="man/figures/README-unnamed-chunk-12-1.png" alt="" width="100%" />
 
 ``` r
 iris_mulberry()  # alias for idpalette("iris_mulberry")
+#> <idpalette: iris_mulberry>
+#>  [1] "#F5E2C4" "#F6D4B2" "#F7C5A5" "#F7B59E" "#F5A59C" "#F0979C" "#EA899C"
+#>  [8] "#E37B9A" "#DB6E98" "#D16396" "#C45B92" "#B5558D" "#A74E88" "#9B4682"
+#> [15] "#903E7C" "#853676" "#792E71" "#6C276D" "#5E2268" "#4F1F61" "#411B5A"
+#> [22] "#341850" "#281545" "#1C1239" "#120E2D"
 ```
 
 <img src="man/figures/README-unnamed-chunk-13-1.png" alt="" width="100%" />
@@ -150,6 +184,8 @@ Any number of colours spans the whole ramp:
 
 ``` r
 iris_violet(5)
+#> <idpalette: iris_violet>
+#> [1] "#F5E2C4" "#D88DC9" "#8B59AE" "#462D7C" "#120E2D"
 ```
 
 <img src="man/figures/README-unnamed-chunk-14-1.png" alt="" width="100%" />
@@ -160,18 +196,27 @@ As many or as few colours as you want, forwards or backwards.
 
 ``` r
 idpalette("iddu", 20)
+#> <idpalette: iddu>
+#>  [1] "#262261" "#263E7B" "#265B96" "#2677B1" "#2694CC" "#2AA3DC" "#3789CB"
+#>  [8] "#446EBB" "#5254AA" "#5F3A99" "#742E90" "#90318E" "#AD338C" "#CA368B"
+#> [15] "#E63989" "#E95294" "#E271A4" "#DC91B3" "#D6B1C3" "#D0D2D3"
 ```
 
 <img src="man/figures/README-unnamed-chunk-15-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("acefa", 2)
+#> <idpalette: acefa>
+#> [1] "#262261" "#247aa7"
 ```
 
 <img src="man/figures/README-unnamed-chunk-16-1.png" alt="" width="100%" />
 
 ``` r
 idem(10, rev = TRUE)
+#> <idpalette: idem>
+#>  [1] "#E6E7E8" "#BFD9D8" "#90C8C3" "#58B4AC" "#1DABA2" "#079C9A" "#178793"
+#>  [8] "#1B6081" "#203E71" "#262261"
 ```
 
 <img src="man/figures/README-unnamed-chunk-17-1.png" alt="" width="100%" />

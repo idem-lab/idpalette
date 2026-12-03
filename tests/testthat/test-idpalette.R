@@ -171,3 +171,31 @@ test_that(
     )
   }
 )
+
+test_that(
+  "print shows the hex codes and returns the palette",
+  {
+    pdf(NULL)
+    on.exit(dev.off())
+
+    expect_output(
+      print(idem(2)),
+      "<idpalette: idem>.*#262261.*#1d4d79"
+    )
+
+    capture.output(
+      expect_invisible(
+        print(idem())
+      )
+    )
+
+    capture.output(
+      x <- print(idem())
+    )
+
+    expect_equal(
+      x,
+      idem()
+    )
+  }
+)

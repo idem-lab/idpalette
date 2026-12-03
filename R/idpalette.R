@@ -8,8 +8,8 @@
 #' @param rev `logical` Reverse the colour order?
 #'
 #' @return `idpalette` class object of hex colours length `n`.
-#' The `idpalette` class has a print method that will plot the colours in the
-#' object, but it is underneath that a `character` string of length `n` and can
+#' The `idpalette` class has a print method that will print the hex codes and
+#' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #'
 #' For most palettes, `n` up to the palette's length takes its first `n`
@@ -92,8 +92,8 @@ id_sequential <- c(
 #' @param rev `logical` Reverse the colour order?
 #'
 #' @return `idpalette` class object of hex colours length `n`.
-#' The `idpalette` class has a print method that will plot the colours in the
-#' object, but it is underneath that a `character` string of length `n` and can
+#' The `idpalette` class has a print method that will print the hex codes and
+#' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #'
 #' @export
@@ -119,8 +119,8 @@ idem <- function(
 #' @param rev `logical` Reverse the colour order?
 #'
 #' @return `idpalette` class object of hex colours length `n`.
-#' The `idpalette` class has a print method that will plot the colours in the
-#' object, but it is underneath that a `character` string of length `n` and can
+#' The `idpalette` class has a print method that will print the hex codes and
+#' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #' @export
 #'
@@ -145,8 +145,8 @@ iddu <- function(
 #' @param rev `logical` Reverse the colour order?
 #'
 #' @return `idpalette` class object of hex colours length `n`.
-#' The `idpalette` class has a print method that will plot the colours in the
-#' object, but it is underneath that a `character` string of length `n` and can
+#' The `idpalette` class has a print method that will print the hex codes and
+#' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #' @export
 #'
@@ -171,8 +171,8 @@ acefa <- function(
 #' @param rev `logical` Reverse the colour order?
 #'
 #' @return `idpalette` class object of hex colours length `n`.
-#' The `idpalette` class has a print method that will plot the colours in the
-#' object, but it is underneath that a `character` string of length `n` and can
+#' The `idpalette` class has a print method that will print the hex codes and
+#' plot the colours in the object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #' @export
 #'
@@ -194,6 +194,9 @@ thekids <- function(
 #' @importFrom graphics rect par image text
 #' @importFrom grDevices rgb
 print.idpalette <- function(x, ...) {
+  cat("<idpalette: ", attr(x, "name"), ">\n", sep = "")
+  print(as.character(x), ...)
+
   n <- length(x)
   old <- par(mar = c(0.5, 0.5, 0.5, 0.5))
   on.exit(par(old))
@@ -201,4 +204,5 @@ print.idpalette <- function(x, ...) {
   image(1:n, 1, as.matrix(1:n), col = x,
         ylab = "", xaxt = "n", yaxt = "n", bty = "n")
 
+  invisible(x)
 }
