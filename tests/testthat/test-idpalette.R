@@ -222,3 +222,23 @@ test_that(
     )
   }
 )
+
+test_that(
+  "\"color\" errors suggesting \"colour\"",
+  {
+    expect_error(
+      scale_id_continuous(
+        cols = iddu(),
+        aesthetics = "color"
+      ),
+      "Did you mean `aesthetics = \"colour\"`"
+    )
+
+    expect_no_warning(
+      scale_id_continuous(
+        cols = iddu(),
+        aesthetics = "colour"
+      )
+    )
+  }
+)

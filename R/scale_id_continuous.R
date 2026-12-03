@@ -38,6 +38,14 @@ scale_id_continuous <- function(
   ...
 ){
 
+  if ("color" %in% aesthetics) {
+    stop(
+      "`aesthetics = \"color\"` is not an option. ",
+      "Did you mean `aesthetics = \"colour\"`?",
+      call. = FALSE
+    )
+  }
+
   aesthetics <- match.arg(aesthetics)
 
   ggplot2::continuous_scale(
