@@ -42,6 +42,10 @@ idpalette <- function(
     rev = FALSE
 ){
 
+  # expand a partial name (e.g. "iris_v") to the full palette name, so the
+  # checks below and the name attribute use it
+  p <- match.arg(p, eval(formals(idpal)$p))
+
   pal <- idpal(p)
 
   if (is.null(n)) {

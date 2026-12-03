@@ -156,3 +156,18 @@ test_that(
     )
   }
 )
+
+test_that(
+  "partial palette names are expanded",
+  {
+    expect_equal(
+      idpalette("iris_v", 5),
+      iris_violet(5)
+    )
+
+    expect_equal(
+      attr(idpalette("thekids_div"), "name"),
+      "thekids_diverging"
+    )
+  }
+)
