@@ -161,6 +161,13 @@ idpalette("acefa", 2)
 idem(10, rev = TRUE)
 ```
 
+Or ramp through just the colours you pick, e.g. from the IDDU purple to the
+grey:
+
+```{r}
+iddu(20, subset = c(3, 5))
+```
+
 ## Deal with `ggplot2`'s objections.
 
 Before version 4.0.0, `ggplot2` wouldn't play nicely being fed a vector of

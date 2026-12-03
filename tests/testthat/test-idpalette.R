@@ -242,3 +242,102 @@ test_that(
     )
   }
 )
+
+test_that(
+  "subset ramps through the chosen colours",
+  {
+    x <- idpalette("iddu", n = 20, subset = c(3, 5))
+
+    expect_length(
+      x,
+      20
+    )
+
+    expect_equal(
+      tolower(as.character(x[c(1, 20)])),
+      idpal("iddu")[c(3, 5)]
+    )
+
+    expect_equal(
+      as.character(x),
+      grDevices::colorRampPalette(idpal("iddu")[c(3, 5)])(20)
+    )
+
+    # a few colours still span the whole subset rather than taking the first
+    expect_equal(
+      tolower(as.character(idpalette("idem", n = 2, subset = c(1, 4, 7)))),
+      idpal("idem")[c(1, 7)]
+    )
+  }
+)
+
+test_that(
+  "subset defaults n to the number of colours chosen",
+  {
+    expect_equal(
+      tolower(as.character(idpalette("iddu", subset = c(3, 5)))),
+      idpal("iddu")[c(3, 5)]
+    )
+  }
+)
+
+test_that(
+  "subset follows the order given, and rev reverses it",
+  {
+    # ends only: interpolating backwards can round the middle colours
+    # differently in the last hex digit
+    expect_equal(
+      tolower(as.character(idpalette("iddu", n = 7, subset = c(5, 3))[c(1, 7)])),
+      idpal("iddu")[c(5, 3)]
+    )
+
+    expect_equal(
+      as.character(idpalette("iddu", n = 7, subset = c(3, 5), rev = TRUE)),
+      rev(idpalette("iddu", n = 7, subset = c(3, 5)))
+    )
+  }
+)
+
+test_that(
+  "subset works through the aliases",
+  {
+    expect_equal(
+      iddu(20, subset = c(3, 5)),
+      idpalette("iddu", 20, subset = c(3, 5))
+    )
+
+    expect_equal(
+      iris_violet(5, subset = c(1, 13)),
+      idpalette("iris_violet", 5, subset = c(1, 13))
+    )
+  }
+)
+
+test_that(
+  "subset is recorded in the name",
+  {
+    expect_equal(
+      attr(idpalette("iddu", 20, subset = c(3, 5)), "name"),
+      "iddu[3, 5]"
+    )
+
+    expect_equal(
+      attr(idpalette("iddu", 20), "name"),
+      "iddu"
+    )
+  }
+)
+
+test_that(
+  "bad subsets error",
+  {
+    msg <- "`subset` must be whole numbers from 1 to 5"
+
+    expect_error(idpalette("iddu", subset = c(3, 6)), msg)
+    expect_error(idpalette("iddu", subset = c(0, 3)), msg)
+    expect_error(idpalette("iddu", subset = c(1.5, 3)), msg)
+    expect_error(idpalette("iddu", subset = c(NA, 3)), msg)
+    expect_error(idpalette("iddu", subset = "3"), msg)
+    expect_error(idpalette("iddu", subset = numeric(0)), msg)
+  }
+)
