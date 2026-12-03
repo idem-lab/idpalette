@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/idem-lab/idpalette/blob/main/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/idem-lab/idpalette/blob/v3/DESCRIPTION)
 
 Ryan G (2026). *idpalette: Palettes for IDEM, IDDU, ACEFA, and The
 Kids*. R package version 3.0.0.0.0.0.0.0.0,
