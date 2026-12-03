@@ -25,8 +25,9 @@ coverage](https://codecov.io/gh/idem-lab/idpalette/graph/badge.svg)](https://app
 
 ### Palettes
 
-For a palette of `n` colours, call: `idem(n)`,`iddu(n)`, `acefa(n)`, or
-`thekids(n)`
+For a palette of `n` colours, call: `idem(n)`,`iddu(n)`, `acefa(n)`,
+`thekids(n)`, or one of the sequential Iris ramps: `iris_violet(n)`,
+`iris_periwinkle(n)`, or `iris_mulberry(n)`
 
 A wider range of slightly differing palettes available via `idpalette`,
 see `?idpal` for details.
@@ -63,13 +64,13 @@ library(idpalette)
 idem()  # alias for idpalette("idem")
 ```
 
-<img src="man/figures/README-unnamed-chunk-2-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-2-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("idem_official")
 ```
 
-<img src="man/figures/README-unnamed-chunk-3-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-3-1.png" alt="" width="100%" />
 
 ### IDDU
 
@@ -77,13 +78,13 @@ idpalette("idem_official")
 iddu()  # alias for idpalette("iddu")
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-4-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("iddu_official")
 ```
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-5-1.png" alt="" width="100%" />
 
 ### ACEFA
 
@@ -91,13 +92,13 @@ idpalette("iddu_official")
 acefa() # alias for idpalette("acefa")
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("acefa_official")
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
 
 ### The Kids
 
@@ -105,19 +106,53 @@ idpalette("acefa_official")
 thekids() # alias for idpalette("thekids")
 ```
 
-<img src="man/figures/README-unnamed-chunk-8-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("thekids_official")
 ```
 
-<img src="man/figures/README-unnamed-chunk-9-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-9-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("thekids_diverging")
 ```
 
-<img src="man/figures/README-unnamed-chunk-10-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-10-1.png" alt="" width="100%" />
+
+### Iris
+
+Three sequential ramps for maps of one quantity each, from a shared
+light “paper” to a shared near-black “ink”. They follow the same route
+of lightness and differ in hue through the middle, so they read as one
+series. Draw zero in the paper (the first stop), not a separate grey.
+See `?idpal` for details.
+
+``` r
+iris_violet()  # alias for idpalette("iris_violet")
+```
+
+<img src="man/figures/README-unnamed-chunk-11-1.png" alt="" width="100%" />
+
+``` r
+iris_periwinkle()  # alias for idpalette("iris_periwinkle")
+```
+
+<img src="man/figures/README-unnamed-chunk-12-1.png" alt="" width="100%" />
+
+``` r
+iris_mulberry()  # alias for idpalette("iris_mulberry")
+```
+
+<img src="man/figures/README-unnamed-chunk-13-1.png" alt="" width="100%" />
+
+Any number of colours spans the whole ramp:
+
+``` r
+iris_violet(5)
+```
+
+<img src="man/figures/README-unnamed-chunk-14-1.png" alt="" width="100%" />
 
 ## Your colours your way
 
@@ -127,19 +162,19 @@ As many or as few colours as you want, forwards or backwards.
 idpalette("iddu", 20)
 ```
 
-<img src="man/figures/README-unnamed-chunk-11-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-15-1.png" alt="" width="100%" />
 
 ``` r
 idpalette("acefa", 2)
 ```
 
-<img src="man/figures/README-unnamed-chunk-12-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-16-1.png" alt="" width="100%" />
 
 ``` r
 idem(10, rev = TRUE)
 ```
 
-<img src="man/figures/README-unnamed-chunk-13-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-17-1.png" alt="" width="100%" />
 
 ## Deal with `ggplot2`’s objections.
 
@@ -172,7 +207,7 @@ ggplot(mtcars) +
  )
 ```
 
-<img src="man/figures/README-unnamed-chunk-14-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-18-1.png" alt="" width="100%" />
 
 With your own wonderful colour scheme
 
@@ -194,7 +229,7 @@ ggplot(mtcars) +
  )
 ```
 
-<img src="man/figures/README-unnamed-chunk-15-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-19-1.png" alt="" width="100%" />
 
 ## Have a go ya mug
 
@@ -213,7 +248,7 @@ ggplot(
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-16-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-20-1.png" alt="" width="100%" />
 
 ``` r
 ggplot(mpg) +
@@ -227,14 +262,14 @@ ggplot(mpg) +
   theme_bw()
 ```
 
-<img src="man/figures/README-unnamed-chunk-17-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-21-1.png" alt="" width="100%" />
 
 With `terra`:
 
 ``` r
 library(sdmtools)
 library(terra)
-#> terra 1.8.60
+#> terra 1.9.46
 
 r <- example_raster(seed = 20240802)
 
@@ -251,4 +286,4 @@ plot(
 )
 ```
 
-<img src="man/figures/README-unnamed-chunk-18-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-22-1.png" alt="" width="100%" />

@@ -34,8 +34,9 @@ with `ggplot2` continuous scales.
 
 ### Palettes
 
-For a palette of `n` colours, call: `idem(n)`,`iddu(n)`, `acefa(n)`, or
-`thekids(n)`
+For a palette of `n` colours, call: `idem(n)`,`iddu(n)`, `acefa(n)`,
+`thekids(n)`, or one of the sequential Iris ramps: `iris_violet(n)`,
+`iris_periwinkle(n)`, or `iris_mulberry(n)`
 
 A wider range of slightly differing palettes available via `idpalette`, see
 `?idpal` for details.
@@ -108,6 +109,31 @@ idpalette("thekids_official")
 
 ```{r}
 idpalette("thekids_diverging")
+```
+
+### Iris
+
+Three sequential ramps for maps of one quantity each, from a shared light
+"paper" to a shared near-black "ink". They follow the same route of lightness
+and differ in hue through the middle, so they read as one series. Draw zero in
+the paper (the first stop), not a separate grey. See `?idpal` for details.
+
+```{r}
+iris_violet()  # alias for idpalette("iris_violet")
+```
+
+```{r}
+iris_periwinkle()  # alias for idpalette("iris_periwinkle")
+```
+
+```{r}
+iris_mulberry()  # alias for idpalette("iris_mulberry")
+```
+
+Any number of colours spans the whole ramp:
+
+```{r}
+iris_violet(5)
 ```
 
 

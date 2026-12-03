@@ -18,6 +18,10 @@ idpalette(p, n = NULL, rev = FALSE)
 The \code{idpalette} class has a print method that will plot the colours in the
 object, but it is underneath that a \code{character} string of length \code{n} and can
 be otherwise treated as such.
+
+For most palettes, \code{n} up to the palette's length takes its first \code{n}
+colours, and more are interpolated. The sequential Iris palettes are always
+resampled evenly from first to last stop, so any \code{n} spans the whole ramp.
 }
 \description{
 Create colour palettes based on IDEM, IDDU, ACEFA, and The Kids Research

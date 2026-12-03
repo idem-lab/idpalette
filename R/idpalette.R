@@ -12,6 +12,10 @@
 #' object, but it is underneath that a `character` string of length `n` and can
 #' be otherwise treated as such.
 #'
+#' For most palettes, `n` up to the palette's length takes its first `n`
+#' colours, and more are interpolated. The sequential Iris palettes are always
+#' resampled evenly from first to last stop, so any `n` spans the whole ramp.
+#'
 #' @export
 #'
 #' @examples
@@ -44,39 +48,34 @@ idpalette <- function(
     n <- length(pal)
   }
 
-  if(n <= length(pal)){
-
-    idp <- pal[1:n]
-
-    if(rev){
-      idp <- rev(idp)
-    }
-
-    return(
-      structure(
-        idp,
-        class = "idpalette",
-        name = p
-      )
-    )
-
-  } else {
-
+  if (p %in% id_sequential) {
+    # a sequential ramp is resampled from end to end, so a few colours still
+    # span light to dark rather than taking the first few stops
     idp <- grDevices::colorRampPalette(pal)(n)
-
-    if(rev){
-      idp <- rev(idp)
-    }
-
-    structure(
-      idp,
-      class = "idpalette",
-      name = p
-    )
-
+  } else if (n <= length(pal)) {
+    idp <- pal[1:n]
+  } else {
+    idp <- grDevices::colorRampPalette(pal)(n)
   }
 
+  if (rev) {
+    idp <- rev(idp)
+  }
+
+  structure(
+    idp,
+    class = "idpalette",
+    name = p
+  )
+
 }
+
+# palettes that are ramps from light to dark: see ?idpal
+id_sequential <- c(
+  "iris_violet",
+  "iris_periwinkle",
+  "iris_mulberry"
+)
 
 
 #' @title IDEM palette

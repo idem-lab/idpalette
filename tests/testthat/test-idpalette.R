@@ -42,3 +42,81 @@ test_that(
     )
   }
 )
+
+test_that(
+  "iris aliases work",
+  {
+    expect_equal(
+      idpalette("iris_violet"),
+      iris_violet()
+    )
+
+    expect_equal(
+      idpalette("iris_periwinkle"),
+      iris_periwinkle()
+    )
+
+    expect_equal(
+      idpalette("iris_mulberry"),
+      iris_mulberry()
+    )
+  }
+)
+
+test_that(
+  "iris palettes are the paper and the ink",
+  {
+    iris_all <- list(
+      iris_violet(),
+      iris_periwinkle(),
+      iris_mulberry()
+    )
+
+    for (pal in iris_all) {
+      expect_length(
+        pal,
+        25
+      )
+
+      expect_equal(
+        toupper(pal[c(1, 25)]),
+        c("#F5E2C4", "#120E2D")
+      )
+    }
+  }
+)
+
+test_that(
+  "iris palettes resample the whole ramp",
+  {
+    expect_equal(
+      toupper(as.character(iris_violet(5))),
+      c("#F5E2C4", "#D88DC9", "#8B59AE", "#462D7C", "#120E2D")
+    )
+
+    expect_equal(
+      toupper(as.character(iris_violet(25))),
+      idpal("iris_violet")
+    )
+
+    expect_equal(
+      as.character(
+        iris_mulberry(
+          7,
+          rev = TRUE
+        )
+      ),
+      rev(iris_mulberry(7))
+    )
+  }
+)
+
+test_that(
+  "other palettes still take their first n colours",
+  {
+    expect_equal(
+      as.character(idem(3)),
+      idpal("idem")[1:3]
+    )
+  }
+)
