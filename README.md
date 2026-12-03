@@ -267,11 +267,22 @@ ggplot(mpg) +
 With `terra`:
 
 ``` r
-library(sdmtools)
 library(terra)
 #> terra 1.9.46
 
-r <- example_raster(seed = 20240802)
+# make a smooth random surface
+set.seed(20240802)
+r <- rast(nrows = 100, ncols = 100, xmin = 0, xmax = 1, ymin = 0, ymax = 1)
+values(r) <- rnorm(ncell(r))
+r <- focal(r, w = focalMat(r, 0.05, "Gauss"), fun = "sum", na.rm = TRUE)
+
+# add a west-east gradient so one side is weighted differently from the other
+r <- scale(r) + 3 * (init(r, "x") - 0.5)
+
+# push values into the tails, away from the middle of the range
+r <- app(scale(r), function(z) {
+  qbeta(pnorm(z), 0.4, 0.4)
+})
 
 par(mfcol = c(1, 2))
 
