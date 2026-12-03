@@ -10,26 +10,34 @@ Australia](https://www.thekids.org.au/)
 
 - provides functions for colour palettes based on IDEM, IDDU, ACEFA, and
   The Kids, and
-- provides a `scale` function that allows the use of these or any color
+- provides a `scale` function that allows the use of these or any colour
   palette with `ggplot2` continuous scales.
 
 ### Palettes
 
-For a palette of `n` colours, call: `idem(n)`,`iddu(n)`, `acefa(n)`,
+For a palette of `n` colours, call: `idem(n)`, `iddu(n)`, `acefa(n)`,
 `thekids(n)`, or one of the sequential Iris ramps: `iris_violet(n)`,
-`iris_periwinkle(n)`, or `iris_mulberry(n)`
+`iris_periwinkle(n)`, or `iris_mulberry(n)`.
 
-A wider range of slightly differing palettes available via `idpalette`,
-see [`?idpal`](https://idem-lab.github.io/idpalette/reference/idpal.md)
-for details.
+A wider range of slightly differing palettes is available via
+`idpalette`, see
+[`?idpal`](https://idem-lab.github.io/idpalette/reference/idpal.md) for
+details.
 
 ### `ggplot2` scale
 
-`ggplot2` does not like it when you specify an arbitrary vector of
-colours to a continuous scale. `scale_id_continous` allows you to pass
-any vector of colours, either as an `idpalette` palette, another
-palette, or a character vector of whatever god-awful unicorn vomitus
-suits your whimsy of the moment.
+Historically, `ggplot2` did not like it when you specified an arbitrary
+vector of colours to a continuous scale, so we made
+`scale_id_continuous`. It allows you to pass any vector of colours,
+either as an `idpalette` palette, another palette, or a character vector
+of whatever god-awful unicorn vomitus suits your whimsy of the moment.
+
+With `ggplot2` \>= 4.0.0 you can now pass a palette straight to the
+`palette` argument, e.g. `scale_colour_continuous(palette = iddu())`.
+But `scale_id_continuous` is still handy: it works with older versions
+of `ggplot2`, and it makes `NA` values transparent by default (rather
+than `ggplot2`’s grey), which is usually what you want for maps (see
+[Transparent `NA`s](#transparent-nas) below).
 
 ## Installation
 
@@ -232,11 +240,13 @@ idem(10, rev = TRUE)
 
 ## Deal with `ggplot2`’s objections.
 
-Sometimes `ggplot2` won’t play nicely being fed a vector of values for
-vector of colours to be used in continuous scales.
+Before version 4.0.0, `ggplot2` wouldn’t play nicely being fed a vector
+of colours to be used in continuous scales. Since 4.0.0 it will take one
+via the `palette` argument, but older versions still object.
 
 `scale_id_continuous` allows `idpalette` or any arbitrary vector of
-colours to be converted into a continuous palette:
+colours to be converted into a continuous palette, whatever your version
+of `ggplot2`, and makes `NA`s transparent by default:
 
 ``` r
 
@@ -264,7 +274,7 @@ ggplot(mtcars) +
 
 ![](reference/figures/README-unnamed-chunk-18-1.png)
 
-With your own wonderful colour scheme
+With your own wonderful colour scheme:
 
 ``` r
 
@@ -357,3 +367,55 @@ plot(
 ```
 
 ![](reference/figures/README-unnamed-chunk-22-1.png)
+
+## Transparent `NA`s
+
+`ggplot2` paints `NA`s grey by default, which on a map turns the sea, or
+anywhere else you have no data, into a big grey slab.
+`scale_id_continuous` makes them transparent, so the background (or
+whatever layer is underneath) shows through instead.
+
+Make the surface from the `terra` example above into an island, with
+`NA`s everywhere off the coast:
+
+``` r
+
+r_df <- as.data.frame(r, xy = TRUE)
+names(r_df)[3] <- "value"
+
+# a wobbly coastline: everything outside it is NA
+coast <- 0.38 + 0.05 * sin(5 * atan2(r_df$y - 0.5, r_df$x - 0.5))
+offshore <- sqrt((r_df$x - 0.5)^2 + (r_df$y - 0.5)^2) > coast
+r_df$value[offshore] <- NA
+
+island <- ggplot(r_df) +
+  geom_raster(
+    aes(x, y, fill = value)
+  ) +
+  coord_equal() +
+  theme_void()
+```
+
+With `ggplot2`’s default `NA` colour:
+
+``` r
+
+island +
+  scale_fill_continuous(
+    palette = iris_violet()
+  )
+```
+
+![](reference/figures/README-unnamed-chunk-24-1.png)
+
+With `scale_id_continuous`:
+
+``` r
+
+island +
+  scale_id_continuous(
+    cols = iris_violet()
+  )
+```
+
+![](reference/figures/README-unnamed-chunk-25-1.png)
